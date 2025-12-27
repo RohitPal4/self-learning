@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Engineer Roadmap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bg: '#050505',
+                        surface: '#0f0f11',
+                        surfaceLight: '#18181b',
+                        primary: '#3b82f6',
+                        primaryGlow: 'rgba(59, 130, 246, 0.5)',
+                        senior: '#f43f5e',
+                        seniorGlow: 'rgba(244, 63, 94, 0.5)',
+                        accent: '#8b5cf6'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #050505; color: #f4f4f5; }
+        .glass-card {
+            background: rgba(24, 24, 27, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .roadmap-line {
+            background: linear-gradient(180deg, #3b82f6 0%, #8b5cf6 50%, #f43f5e 100%);
+        }
+        .checkbox-wrapper input:checked + div {
+            background-color: #10b981;
+            border-color: #10b981;
+        }
+        .checkbox-wrapper input:checked + div svg {
+            display: block;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+        .topic-tag {
+            background: rgba(255,255,255,0.05);
+            transition: all 0.2s;
+        }
+        .topic-tag:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-gray-200 selection:bg-primary selection:text-white">
+
+    <!-- HERO SECTION -->
+    <header class="relative overflow-hidden pt-20 pb-16 px-6 text-center">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-primary/20 blur-[120px] rounded-full pointer-events-none"></div>
+        
+        <h1 class="relative z-10 text-5xl md:text-7xl font-black mb-6 tracking-tight animate-fade-in">
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-200 to-gray-500">
+                The Ultimate
+            </span>
+            <br />
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
+                Engineer Roadmap
+            </span>
+        </h1>
+        
+        <p class="relative z-10 text-lg text-gray-400 max-w-2xl mx-auto mb-10 animate-slide-up" style="animation-delay: 0.1s">
+            Complete Step-by-Step Guide: From Junior to Senior & ML Architect.<br/>
+            <span class="text-sm opacity-70">Based on "Required Skills" & Senior Developer Additions</span>
+        </p>
+
+        <!-- Stats / Legend -->
+        <div class="relative z-10 flex flex-wrap justify-center gap-6 text-sm font-medium animate-slide-up" style="animation-delay: 0.2s">
+            <div class="flex items-center gap-2 bg-surfaceLight/50 px-4 py-2 rounded-full border border-white/5">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_rgba(59,130,246,0.8)]"></span>
+                <span>Core Skills</span>
+            </div>
+            <div class="flex items-center gap-2 bg-surfaceLight/50 px-4 py-2 rounded-full border border-white/5">
+                <span class="w-2.5 h-2.5 rounded-full bg-senior shadow-[0_0_10px_rgba(244,63,94,0.8)]"></span>
+                <span>Senior Upgrades</span>
+            </div>
+            <div class="flex items-center gap-2 bg-surfaceLight/50 px-4 py-2 rounded-full border border-white/5">
+                <span id="progress-text" class="text-gray-300">0% Completed</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN ROADMAP -->
+    <main class="max-w-5xl mx-auto px-6 pb-32 relative">
+        <!-- Connecting Line -->
+        <div class="absolute left-6 md:left-[50%] top-0 bottom-0 w-0.5 roadmap-line -translate-x-1/2 hidden md:block"></div>
+        <div class="absolute left-6 top-0 bottom-0 w-0.5 bg-gray-800 md:hidden"></div>
+
+        <!-- PHASES -->
+        <div id="roadmap-container" class="space-y-24">
+            
+            <!-- PHASE 1 -->
+            <div class="relative md:grid md:grid-cols-2 md:gap-16 items-start group">
+                <!-- Marker -->
+                <div class="absolute left-6 md:left-[50%] -translate-x-1/2 w-12 h-12 bg-surface border-4 border-primary rounded-full flex items-center justify-center z-10 shadow-[0_0_20px_rgba(59,130,246,0.3)]">
+                    <span class="font-mono font-bold text-primary">01</span>
+                </div>
+
+                <!-- Content: Left (Topics) -->
+                <div class="pl-16 md:pl-0 md:text-right md:pr-8 animate-slide-up">
+                    <h2 class="text-3xl font-bold mb-4 text-white">Foundation & CS Core</h2>
+                    <div class="space-y-4">
+                        <div class="bg-surfaceLight/30 p-4 rounded-xl border border-white/5 inline-block text-left">
+                            <h4 class="text-xs uppercase tracking-widest text-gray-500 mb-2 font-bold">Key Topics</h4>
+                            <div class="flex flex-wrap gap-2 md:justify-end">
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">C++ / Java / Python / JS</span>
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">DSA: Arrays, Trees, Graphs</span>
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">Clean Code & OOP (SOLID)</span>
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">OS: Process vs Thread</span>
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">DBMS: Indexing & Transactions</span>
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">Computer Networks (HTTP/TCP)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content: Right (Resources) -->
+                <div class="pl-16 md:pl-8 pt-6 md:pt-0 animate-slide-up" style="animation-delay: 0.1s">
+                    <div class="glass-card rounded-2xl p-6 shadow-xl">
+                        
+                        <!-- Core Group -->
+                        <div class="mb-8">
+                            <h3 class="flex items-center gap-2 text-sm font-bold text-primary mb-4 uppercase tracking-wider">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/></svg>
+                                Core Resources
+                            </h3>
+                            <ul class="space-y-3">
+                                <li class="resource-item" data-id="p1-leetcode">
+                                    <a href="https://leetcode.com/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p1-leetcode')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600 flex items-center justify-center transition-colors">
+                                                    <svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                                </div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary transition-colors">LeetCode (DSA Practice)</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p1-hackerrank">
+                                    <a href="https://www.hackerrank.com/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p1-hackerrank')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600 flex items-center justify-center transition-colors">
+                                                    <svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                                </div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary transition-colors">HackerRank</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p1-gfg">
+                                    <a href="https://www.geeksforgeeks.org/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p1-gfg')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600 flex items-center justify-center transition-colors">
+                                                    <svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                                </div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary transition-colors">GeeksForGeeks (Concepts)</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p1-github-lab">
+                                    <a href="https://lab.github.com/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p1-github-lab')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600 flex items-center justify-center transition-colors">
+                                                    <svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                                </div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary transition-colors">GitHub Learning Lab</span>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Senior Group -->
+                        <div class="p-4 rounded-xl bg-senior/10 border border-senior/20">
+                            <h3 class="flex items-center gap-2 text-sm font-bold text-senior mb-2 uppercase tracking-wider">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                Senior Upgrade: Quality & Tools
+                            </h3>
+                            <p class="text-xs text-gray-400 mb-4 italic">"Zero specific courses on Testing in the core plan... Seniors spend 40% of time testing."</p>
+                            
+                            <ul class="space-y-3">
+                                <li class="resource-item" data-id="p1-linux">
+                                    <a href="https://linuxsurvival.com/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p1-linux')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600 flex items-center justify-center transition-colors">
+                                                    <svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                                </div>
+                                            </div>
+                                            <span class="group-hover/link:text-senior transition-colors">Linux Survival (Terminal)</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p1-testdriven">
+                                    <a href="https://testdriven.io/blog/topics/testing/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p1-testdriven')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600 flex items-center justify-center transition-colors">
+                                                    <svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                                </div>
+                                            </div>
+                                            <span class="font-semibold text-senior group-hover/link:text-white transition-colors">TestDriven.io (TDD & PyTest)</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p1-git-branch">
+                                    <a href="https://learngitbranching.js.org/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p1-git-branch')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600 flex items-center justify-center transition-colors">
+                                                    <svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                                </div>
+                                            </div>
+                                            <span class="font-semibold text-senior group-hover/link:text-white transition-colors">Learn Git Branching (Visualization)</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p1-git-branch">
+                                    <a href="https://learngitbranching.js.org/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p1-git-branch')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600 flex items-center justify-center transition-colors">
+                                                    <svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                                </div>
+                                            </div>
+                                            <span class="font-semibold text-senior group-hover/link:text-white transition-colors">Learn Git Branching (Visualization)</span>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 2: BACKEND -->
+            <div class="relative md:grid md:grid-cols-2 md:gap-16 items-start group">
+                 <!-- Reverse order on desktop for zig-zag effect? No, keep consistent for readability or alternate. Let's alternate to look cool. -->
+                 <!-- Marker -->
+                 <div class="absolute left-6 md:left-[50%] -translate-x-1/2 w-12 h-12 bg-surface border-4 border-indigo-500 rounded-full flex items-center justify-center z-10 shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+                    <span class="font-mono font-bold text-indigo-400">02</span>
+                </div>
+
+                <!-- Content: Left (Resources) -->
+                 <div class="pl-16 md:pl-0 md:pr-8 md:text-right order-2 md:order-1 animate-slide-up">
+                      <!-- On Desktop this is left side -->
+                      <div class="glass-card rounded-2xl p-6 shadow-xl text-left">
+                        <div class="mb-8">
+                            <h3 class="flex items-center gap-2 text-sm font-bold text-primary mb-4 uppercase tracking-wider">
+                                Core Resources
+                            </h3>
+                            <ul class="space-y-3">
+                                <li class="resource-item" data-id="p2-fcc">
+                                    <a href="https://www.freecodecamp.org/news/backend-web-development-with-python-full-course/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p2-fcc')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600 flex items-center justify-center transition-colors"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary">freeCodeCamp: Backend Python</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p2-datacamp">
+                                    <a href="https://www.datacamp.com/tutorial/python-backend-development" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p2-datacamp')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary">DataCamp Guide</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p2-yt">
+                                    <a href="https://www.youtube.com/watch?v=ftKiHCDVwfA" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p2-yt')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary">YouTube Projects</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p2-reddit">
+                                    <a href="https://www.reddit.com/r/webdev/comments/xo2mwg/learning_backend_development_what_are_some/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p2-reddit')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary">Reddit: Backend Resources</span>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-senior/10 border border-senior/20">
+                            <h3 class="flex items-center gap-2 text-sm font-bold text-senior mb-2 uppercase tracking-wider">Senior Upgrade: Modern Async & DBs</h3>
+                            <p class="text-xs text-gray-400 mb-4 italic">"Flask struggles with async... Seniors need to know Internals (Indexing, ACID)."</p>
+                            <ul class="space-y-3">
+                                <li class="resource-item" data-id="p2-fastapi">
+                                    <a href="https://fastapi.tiangolo.com/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p2-fastapi')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="font-semibold text-senior group-hover/link:text-white">FastAPI Docs (Industry Std)</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p2-cmu">
+                                    <a href="https://www.youtube.com/c/CMUDatabaseGroup" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p2-cmu')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="font-semibold text-senior group-hover/link:text-white">CMU Database Group (Internals)</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p2-rabbitmq">
+                                    <a href="https://www.rabbitmq.com/tutorials/tutorial-one-python.html" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p2-rabbitmq')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-senior">RabbitMQ (Message Queues)</span>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                      </div>
+                 </div>
+
+                 <!-- Content: Right (Topics) -->
+                 <div class="pl-16 md:pl-8 pt-6 md:pt-0 order-1 md:order-2 animate-slide-up">
+                    <h2 class="text-3xl font-bold mb-4 text-white">Backend Engineering</h2>
+                    <div class="space-y-4">
+                        <div class="bg-surfaceLight/30 p-4 rounded-xl border border-white/5 inline-block md:text-right">
+                            <h4 class="text-xs uppercase tracking-widest text-gray-500 mb-2 font-bold">Key Topics</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">REST APIs</span>
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">Authentication (JWT/OAuth)</span>
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">Framework (Spring/Node/Nest)</span>
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">SQL vs NoSQL</span>
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">Redis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+             <!-- PHASE 3: System Design -->
+             <div class="relative md:grid md:grid-cols-2 md:gap-16 items-start group">
+                <div class="absolute left-6 md:left-[50%] -translate-x-1/2 w-12 h-12 bg-surface border-4 border-primary rounded-full flex items-center justify-center z-10 shadow-[0_0_20px_rgba(59,130,246,0.3)]">
+                    <span class="font-mono font-bold text-primary">03</span>
+                </div>
+                
+                <div class="pl-16 md:pl-0 md:text-right md:pr-8 animate-slide-up">
+                    <h2 class="text-3xl font-bold mb-4 text-white">System Design</h2>
+                    <div class="space-y-4">
+                        <div class="bg-surfaceLight/30 p-4 rounded-xl border border-white/5 inline-block text-left">
+                            <h4 class="text-xs uppercase tracking-widest text-gray-500 mb-2 font-bold">Key Topics</h4>
+                            <div class="flex flex-wrap gap-2 md:justify-end">
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">LLD: Classes & Patterns</span>
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">HLD: Scalability</span>
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">Load Balancing</span>
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">Caching Strategies</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pl-16 md:pl-8 pt-6 md:pt-0 animate-slide-up">
+                    <div class="glass-card rounded-2xl p-6 shadow-xl">
+                        <div class="mb-4">
+                             <h3 class="flex items-center gap-2 text-sm font-bold text-primary mb-4 uppercase tracking-wider">Core Resources</h3>
+                            <ul class="space-y-3">
+                                <li class="resource-item" data-id="p3-sd-primer">
+                                    <a href="https://github.com/donnemartin/system-design-primer" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p3-sd-primer')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary">System Design Primer (GitHub) - #1 Resource</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p3-handbook">
+                                    <a href="https://www.techinterviewhandbook.org/system-design/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p3-handbook')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary">Tech Interview Handbook</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p3-javabuddy">
+                                    <a href="https://github.com/javabuddy/best-system-design-resources" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p3-javabuddy')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary">JavaBuddy Resources</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p3-reddit-sd">
+                                    <a href="https://www.reddit.com/r/developersIndia/comments/1gx5a3d/best_resources_for_learning_system_des" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p3-reddit-sd')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary">Reddit: Design Resources</span>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 4: DevOps & Cloud -->
+            <div class="relative md:grid md:grid-cols-2 md:gap-16 items-start group">
+                <div class="absolute left-6 md:left-[50%] -translate-x-1/2 w-12 h-12 bg-surface border-4 border-indigo-500 rounded-full flex items-center justify-center z-10 shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+                   <span class="font-mono font-bold text-indigo-400">04</span>
+               </div>
+
+                <div class="pl-16 md:pl-0 md:pr-8 md:text-right order-2 md:order-1 animate-slide-up">
+                     <div class="glass-card rounded-2xl p-6 shadow-xl text-left">
+                        <div class="mb-6">
+                            <h3 class="flex items-center gap-2 text-sm font-bold text-primary mb-4 uppercase tracking-wider">Core Resources</h3>
+                            <ul class="space-y-3">
+                                <li class="resource-item" data-id="p4-docker-curr">
+                                    <a href="https://docker-curriculum.com" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p4-docker-curr')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary">Docker Curriculum</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p4-aws">
+                                    <a href="https://aws.amazon.com/free/machine-learning/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p4-aws')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary">AWS Free Tier</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p4-gcp">
+                                    <a href="https://cloud.google.com/use-cases/free-ai-tools" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p4-gcp')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary">Google Cloud Free AI</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p4-docker-personal">
+                                    <a href="https://www.docker.com/products/personal/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p4-docker-personal')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary">Docker Personal (Free)</span>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-xl bg-senior/10 border border-senior/20">
+                            <h3 class="flex items-center gap-2 text-sm font-bold text-senior mb-2 uppercase tracking-wider">Senior Upgrade: IaC</h3>
+                            <p class="text-xs text-gray-400 mb-4 italic">"Seniors write code to build infrastructure automatically (Terraform/Ansible)."</p>
+                            <ul class="space-y-3">
+                                <li class="resource-item" data-id="p4-terraform">
+                                    <a href="https://developer.hashicorp.com/terraform/tutorials" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p4-terraform')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="font-semibold text-senior group-hover/link:text-white">Terraform Tutorials</span>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                     </div>
+                </div>
+
+                <div class="pl-16 md:pl-8 pt-6 md:pt-0 order-1 md:order-2 animate-slide-up">
+                   <h2 class="text-3xl font-bold mb-4 text-white">DevOps & Cloud</h2>
+                   <div class="space-y-4">
+                       <div class="bg-surfaceLight/30 p-4 rounded-xl border border-white/5 inline-block md:text-right">
+                           <h4 class="text-xs uppercase tracking-widest text-gray-500 mb-2 font-bold">Key Topics</h4>
+                           <div class="flex flex-wrap gap-2">
+                               <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">Git & GitHub</span>
+                               <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">Docker</span>
+                               <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">AWS (EC2, S3, Lambda)</span>
+                               <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">CI/CD Pipelines</span>
+                               <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">Infrastructure as Code</span>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+           </div>
+
+           <!-- PHASE 5: ML & MLOps -->
+           <div class="relative md:grid md:grid-cols-2 md:gap-16 items-start group">
+                <div class="absolute left-6 md:left-[50%] -translate-x-1/2 w-12 h-12 bg-surface border-4 border-pink-500 rounded-full flex items-center justify-center z-10 shadow-[0_0_20px_rgba(236,72,153,0.3)]">
+                    <span class="font-mono font-bold text-pink-400">05</span>
+                </div>
+
+                <div class="pl-16 md:pl-0 md:text-right md:pr-8 animate-slide-up">
+                    <h2 class="text-3xl font-bold mb-4 text-white">Machine Learning & MLOps</h2>
+                    <div class="space-y-4">
+                        <div class="bg-surfaceLight/30 p-4 rounded-xl border border-white/5 inline-block text-left">
+                            <h4 class="text-xs uppercase tracking-widest text-gray-500 mb-2 font-bold">Key Topics</h4>
+                            <div class="flex flex-wrap gap-2 md:justify-end">
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">Feature Engineering</span>
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">Algorithms (XGBoost, SVM, Trees)</span>
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">Deep Learning (Transformers/BERT)</span>
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">Pandas & NumPy</span>
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">Model Versioning (MLflow)</span>
+                                <span class="topic-tag px-3 py-1 rounded-md text-sm text-gray-300">Drift Monitoring</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pl-16 md:pl-8 pt-6 md:pt-0 animate-slide-up">
+                    <div class="glass-card rounded-2xl p-6 shadow-xl">
+                        <div class="mb-4">
+                             <h3 class="flex items-center gap-2 text-sm font-bold text-primary mb-4 uppercase tracking-wider">ML Resources</h3>
+                            <ul class="space-y-3">
+                                <li class="resource-item" data-id="p5-gfg">
+                                    <a href="https://www.geeksforgeeks.org/machine-learning/machine-learning-with-python/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p5-gfg')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary">GeeksForGeeks ML</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p5-realpython">
+                                    <a href="https://realpython.com/tutorials/machine-learning/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p5-realpython')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary">Real Python Tutorials</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p5-learnpython">
+                                    <a href="https://www.learnpython.org" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p5-learnpython')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary">LearnPython.org</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p5-rivery">
+                                    <a href="https://rivery.io/blog/free-resources-learn-python/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p5-rivery')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-primary">Rivery: Free Python Resources</span>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mb-4">
+                            <h3 class="flex items-center gap-2 text-sm font-bold text-pink-500 mb-4 uppercase tracking-wider">MLOps & Deployment</h3>
+                           <ul class="space-y-3">
+                               <li class="resource-item" data-id="p5-zoomcamp">
+                                   <a href="https://datatalks.club/blog/mlops-zoomcamp.html" target="_blank" class="block group/link">
+                                       <div class="flex items-center gap-3">
+                                           <div class="checkbox-wrapper" onclick="toggleResource(event, 'p5-zoomcamp')">
+                                               <input type="checkbox" class="hidden">
+                                               <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                           </div>
+                                           <span class="group-hover/link:text-pink-500">MLOps Zoomcamp (Cert.)</span>
+                                       </div>
+                                   </a>
+                               </li>
+                               <li class="resource-item" data-id="p5-awesome">
+                                   <a href="https://github.com/kelvins/awesome-mlops" target="_blank" class="block group/link">
+                                       <div class="flex items-center gap-3">
+                                           <div class="checkbox-wrapper" onclick="toggleResource(event, 'p5-awesome')">
+                                               <input type="checkbox" class="hidden">
+                                               <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-pink-500">Awesome MLOps</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p5-kdnuggets">
+                                    <a href="https://www.kdnuggets.com/7-best-free-platforms-to-host-machine-learning-models" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p5-kdnuggets')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-pink-500">Free ML Hosting Places</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="p5-neptune">
+                                    <a href="https://neptune.ai/blog/how-to-learn-mlops" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'p5-neptune')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="group-hover/link:text-pink-500">Neptune.ai: Learn MLOps</span>
+                                        </div>
+                                    </a>
+                                </li>
+                           </ul>
+                       </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SENIOR HALL OF FAME -->
+            <div class="relative group animate-slide-up my-24">
+                <div class="absolute inset-0 bg-gradient-to-r from-yellow-500/10 to-transparent blur-3xl rounded-3xl -z-10"></div>
+                <div class="glass-card rounded-2xl p-8 border-l-4 border-yellow-500 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-500/10 rounded-bl-full -mr-8 -mt-8"></div>
+                    
+                    <h2 class="text-3xl font-bold mb-2 text-white flex items-center gap-3">
+                         <span class="text-yellow-400">🏆</span> The Senior Hall of Fame
+                    </h2>
+                    <p class="text-gray-400 mb-8 max-w-2xl">Resources that separate the "Code Monkeys" from the "Software Architects".</p>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- BOOKS -->
+                        <div>
+                            <h3 class="flex items-center gap-2 text-lg font-bold text-yellow-500 mb-4 uppercase tracking-wider">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                                Must-Read Books
+                            </h3>
+                            <ul class="space-y-4">
+                                <li class="resource-item" data-id="hof-ddia">
+                                    <a href="https://dataintensive.net/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'hof-ddia')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600 flex items-center justify-center transition-colors"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <div>
+                                                <span class="font-bold text-white group-hover/link:text-yellow-400 transition-colors">Designing Data-Intensive Applications</span>
+                                                <div class="text-xs text-gray-500 mt-1">By Martin Kleppmann. The "Holy Bible" of backend engineering.</div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- PRODUCTION MASTERY -->
+                        <div>
+                           <h3 class="flex items-center gap-2 text-lg font-bold text-red-500 mb-4 uppercase tracking-wider">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                                Production Reality
+                            </h3>
+                            <ul class="space-y-4">
+                                <li class="resource-item" data-id="hof-owasp">
+                                    <a href="https://owasp.org/www-project-top-ten/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'hof-owasp')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600 flex items-center justify-center transition-colors"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="font-medium text-gray-300 group-hover/link:text-red-400 transition-colors">OWASP Top 10 (Security)</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="resource-item" data-id="hof-grafana">
+                                    <a href="https://prometheus.io/docs/introduction/overview/" target="_blank" class="block group/link">
+                                        <div class="flex items-center gap-3">
+                                            <div class="checkbox-wrapper" onclick="toggleResource(event, 'hof-grafana')">
+                                                <input type="checkbox" class="hidden">
+                                                <div class="w-5 h-5 rounded border border-gray-600 flex items-center justify-center transition-colors"><svg class="w-3 h-3 text-black hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                            </div>
+                                            <span class="font-medium text-gray-300 group-hover/link:text-red-400 transition-colors">Observability (Prometheus/Grafana)</span>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADDITIONAL SECTIONS AS CONFIRMED IN PDF -->
+            <div class="md:grid md:grid-cols-2 gap-8 my-20">
+                <!-- COMMON SKILLS -->
+                 <div class="bg-surfaceLight/20 border border-white/5 rounded-2xl p-8">
+                     <h3 class="text-xl font-bold mb-6 text-white text-center uppercase tracking-widest">Common Skills (Both Need)</h3>
+                     <div class="space-y-4">
+                         <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                             <span class="text-gray-300">Git & GitHub</span>
+                             <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                         </div>
+                         <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                             <span class="text-gray-300">Problem Solving</span>
+                             <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                         </div>
+                         <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                             <span class="text-gray-300">Debugging</span>
+                             <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                         </div>
+                         <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                             <span class="text-gray-300">Communication</span>
+                             <span class="text-yellow-400">⭐⭐⭐⭐</span>
+                         </div>
+                         <div class="flex justify-between items-center">
+                             <span class="text-gray-300">System Thinking</span>
+                             <span class="text-yellow-400">⭐⭐⭐⭐</span>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- LEARNING PRIORITY -->
+                 <div class="bg-surfaceLight/20 border border-white/5 rounded-2xl p-8 relative overflow-hidden">
+                     <div class="absolute -right-10 -top-10 w-40 h-40 bg-primary/20 hover:bg-primary/30 blur-[60px] rounded-full transition-all"></div>
+                     <h3 class="text-xl font-bold mb-6 text-white text-center uppercase tracking-widest">Learning Priority</h3>
+                     <p class="text-sm text-gray-400 mb-6 text-center italic">"Do NOT jump directly into models. Build standard engineering skills first."</p>
+                     
+                     <ol class="space-y-3 relative z-10">
+                         <li class="flex items-center gap-4 p-3 bg-black/30 rounded-lg border border-white/5">
+                             <span class="w-8 h-8 rounded-full bg-primary flex items-center justify-center font-bold text-black">1</span>
+                             <span class="font-medium text-gray-200">Backend + System Design</span>
+                         </li>
+                         <li class="flex items-center gap-4 p-3 bg-black/30 rounded-lg border border-white/5">
+                             <span class="w-8 h-8 rounded-full bg-primary flex items-center justify-center font-bold text-black">2</span>
+                             <span class="font-medium text-gray-200">Cloud + Docker</span>
+                         </li>
+                         <li class="flex items-center gap-4 p-3 bg-black/30 rounded-lg border border-white/5">
+                            <span class="w-8 h-8 rounded-full bg-primary/50 text-white flex items-center justify-center font-bold">3</span>
+                            <span class="font-medium text-gray-200">ML Fundamentals</span>
+                        </li>
+                        <li class="flex items-center gap-4 p-3 bg-black/30 rounded-lg border border-white/5">
+                            <span class="w-8 h-8 rounded-full bg-primary/50 text-white flex items-center justify-center font-bold">4</span>
+                            <span class="font-medium text-gray-200">ML Deployment (MLOps)</span>
+                        </li>
+                     </ol>
+                 </div>
+            </div>
+
+            <!-- FINAL SUMMARY -->
+            <div class="text-center max-w-2xl mx-auto py-12 border-t border-white/5">
+                <h2 class="text-2xl font-bold mb-6 text-white">Final Summary</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 bg-blue-900/10 border border-blue-500/20 rounded-xl">
+                        <div class="text-blue-400 font-bold mb-2">Want Job Safety?</div>
+                        <div class="text-sm text-gray-300">Focus on Software Engineer skills first.</div>
+                    </div>
+                    <div class="p-4 bg-pink-900/10 border border-pink-500/20 rounded-xl">
+                        <div class="text-pink-400 font-bold mb-2">Want AI + High Salary?</div>
+                        <div class="text-sm text-gray-300">Become an ML Architect (After SE Foundation).</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Init state
+        const resources = document.querySelectorAll('.resource-item');
+        const progressText = document.getElementById('progress-text');
+        
+        function loadProgress() {
+            const saved = JSON.parse(localStorage.getItem('roadmapProgress') || '{}');
+            let completed = 0;
+            
+            resources.forEach(el => {
+                const id = el.getAttribute('data-id');
+                const checkbox = el.querySelector('input[type="checkbox"]');
+                if (saved[id]) {
+                    checkbox.checked = true;
+                    completed++;
+                }
+            });
+            updateStats(completed);
+        }
+        
+        function toggleResource(e, id) {
+            e.preventDefault(); // prevent navigation if clicking checkbox area
+            // If click was on link text, it navigates. If on checkbox wrapper, it toggles.
+            // But we wrapped checkbox inside anchor? No, parallel.
+            // Structure: a > div > checkbox-wrapper
+            // If we click wrapper, stop propagation to A?
+            e.stopPropagation();
+            
+            const checkbox = e.currentTarget.querySelector('input');
+            checkbox.checked = !checkbox.checked;
+            
+            const saved = JSON.parse(localStorage.getItem('roadmapProgress') || '{}');
+            if (checkbox.checked) {
+                saved[id] = true;
+            } else {
+                delete saved[id];
+            }
+            localStorage.setItem('roadmapProgress', JSON.stringify(saved));
+            
+            updateStats(Object.keys(saved).length);
+        }
+        
+        function updateStats(count) {
+            const total = resources.length;
+            const percent = Math.round((count / total) * 100);
+            progressText.innerText = `${percent}% Completed`;
+        }
+
+        loadProgress();
+    </script>
+</body>
+</html>
